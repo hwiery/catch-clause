@@ -31,6 +31,17 @@ const CASES = [
   ["受賞作品の著作権は主催者に帰属します。", ["rights.transfer_win"], ["rights.kept"]],
   ["受賞作品の著作権は作者に帰属します。", ["rights.kept"], ["rights.transfer_win"]],
   ["AI生成作品は応募できません。", ["ai.banned"], []],
+  // Misreadings found by running the engine on 242 real Japanese call listings.
+  ["応募は小学生以上の方に限ります。", [], ["student.required"]],
+  ["学校名・学年（学生のみ）を明記してください。", [], ["student.required"]],
+  ["応募は大学生に限ります。", ["student.required"], []],
+  ["生成AIの補助的な使用は不可とはしません。", ["ai.limited"], ["ai.banned"]],
+  ["生成AIの使用が発覚した場合は、受賞後でも取り消しとなる可能性があります。", [], ["ai.allowed"]],
+  ["生成AIの利用により第三者の権利を侵害すると判断した作品は選考対象外とします。", [], ["ai.banned", "ai.allowed"]],
+  ["文章作成のために生成AIを使うことは可能です。", ["ai.allowed"], ["ai.banned"]],
+  ["応募料の記載なし。", [], ["fee.charged"]],
+  ["応募料は2,000円です。", ["fee.charged"], ["fee.free"]],
+  ["초등학생 이상 누구나 대상입니다.", [], ["student.required"]],
   ["응모자격은 국적 제한 없음, 참가비는 무료입니다. 수상작의 저작권은 주최기관에 귀속됩니다.", ["fee.free", "residence.open", "rights.transfer_win"], ["rights.kept"]],
   ["생성형 AI 사용 작품은 제외됩니다. 미발표 작품이어야 하며 중복 응모 불가합니다.", ["ai.banned", "unpublished.required", "simultaneous.banned"], []],
 ];
