@@ -1,0 +1,84 @@
+{
+  "brand": "Catch Clause Assistant",
+  "networks": [
+    {
+      "name": "catch_clause",
+      "front_man": "catch_clause_assistant",
+      "hocon": "./catch_clause.network.json",
+      "description": "Paste a contest's rules and find out what they take from you, whether you can enter, and what they leave out.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Load the poster example. What is the catch?",
+        "I'm 40, I live in South Korea and I used AI. Can I enter this one?",
+        "What do these rules leave out, and how should I ask the organiser?",
+        "Ask Deadline Desk which contests that allow generative AI close soon.",
+        "Can you submit my entry for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://deadline-desk-agent.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner site in allowed_peers, Deadline Desk, after the visitor agrees, plus page-local actions. Other agent sites may call this network; its bridge shares one read with them."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "catch_clause",
+    "front_man": "catch_clause_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8c1d2f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "catch_clause",
+        "front_man": "catch_clause_assistant",
+        "aliases": [
+          "catch_clause",
+          "catch_clause_assistant"
+        ],
+        "url": "catch_clause"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_report",
+      "check_rules",
+      "load_example",
+      "set_entrant",
+      "get_rules_text",
+      "organiser_questions",
+      "check_contest_rules"
+    ]
+  }
+}

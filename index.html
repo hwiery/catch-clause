@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch Clause: read a contest's rules before you enter</title>
+<meta name="description" content="Paste a contest's rules and see what they take from you, whether you can enter, and what they leave out. Every answer quotes the sentence it rests on.">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top">
+  <p class="name">Catch Clause</p>
+  <h1>What does this contest <mark>take</mark> from you?</h1>
+  <p class="lead">Paste the rules before you spend three weeks on the entry. You get the fees, the rights you hand over, whether you are allowed in at all, and what the organiser forgot to say. Each point quotes the sentence it rests on.</p>
+</header>
+
+<main>
+  <form id="rules-form" class="sheet">
+    <label for="rules-text">The rules, in English, Japanese or Korean</label>
+    <textarea id="rules-text" rows="12" maxlength="60000" placeholder="Paste the whole page, small print included."></textarea>
+    <p id="problem" class="problem" role="alert"></p>
+    <div class="row">
+      <button type="submit" class="main">Check the rules</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+    <p class="examples">No rules at hand? These three contests are invented:
+      <button type="button" id="sample-poster">Harbour Lights poster</button>
+      <button type="button" id="sample-story">Quiet Room story</button>
+      <button type="button" id="sample-manga">月刊みなと manga</button>
+    </p>
+  </form>
+
+  <form id="profile" class="me" aria-labelledby="me-title">
+    <h2 id="me-title">You and your entry</h2>
+    <p>Leave anything blank. A blank turns into something to check, never a guess.</p>
+    <div class="fields">
+      <label>Age <input id="me-age" type="number" min="5" max="120" inputmode="numeric"></label>
+      <label>Country you live in <input id="me-country" type="text" maxlength="60" autocomplete="country-name"></label>
+      <label>I'm a student <select id="me-student"><option value=""></option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label>I used generative AI <select id="me-usesAi"><option value=""></option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label>I'd pay to enter <select id="me-paysFees"><option value=""></option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label>Already published <select id="me-published"><option value=""></option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label>Waiting on another contest <select id="me-enteredElsewhere"><option value=""></option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label>I'd send an ID document <select id="me-sharesId"><option value=""></option><option value="yes">Yes</option><option value="no">No</option></select></label>
+    </div>
+  </form>
+
+  <section id="report" class="report" aria-live="polite" aria-labelledby="report-name" hidden>
+    <p id="verdict" class="verdict"></p>
+    <h2 id="report-name"></h2>
+    <p id="closing" class="closing"></p>
+    <div id="stops-group" class="group stops"><h3>Stops you</h3><ul id="stops"></ul></div>
+    <div id="checks-group" class="group checks"><h3>Costs you, or needs a check</h3><ul id="checks"></ul></div>
+    <div id="silent-group" class="group silent">
+      <h3>The rules never mention</h3>
+      <ul id="silent"></ul>
+      <details><summary>A message to the organiser</summary><pre id="questions"></pre></details>
+    </div>
+    <div id="fine-group" class="group fine"><h3>No problem</h3><ul id="fine"></ul></div>
+    <p class="limits">The checker looks for known wording and can miss a clause. It is not legal advice.</p>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask about the rules</h2>
+    <p>The assistant fills in the page with you, explains a clause, translates it, and can ask Deadline Desk, another agent site, which contests are open.</p>
+    <p class="assistant-note">The checker above runs only in your browser. The assistant is different: your messages and this page's report go to the LLM provider you choose in the settings below. It asks before it contacts Deadline Desk.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Partner site: <a href="https://deadline-desk-agent.pages.dev/">Deadline Desk</a>. Other agent sites can call this one: its <a href="agent-manifest.json">manifest</a> shares a rules check that keeps nothing.</p>
+</footer>
+</body>
+</html>
